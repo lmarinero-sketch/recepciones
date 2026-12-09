@@ -72,7 +72,7 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
     global: {
         fetch: (url, options = {}) => {
             const urlStr = String(url || '');
-            if (urlStr.includes('/rest/v1/')) {
+            if (urlStr.includes('/rest/v1/') || urlStr.includes('/functions/v1/') || urlStr.includes('/storage/v1/')) {
                 const headers = new Headers(options.headers || {});
                 headers.set('x-session-token', getOrCreateSessionToken());
                 headers.set('x-device-token', getOrCreateDeviceToken());

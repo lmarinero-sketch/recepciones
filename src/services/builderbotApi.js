@@ -80,16 +80,18 @@ export function normalizeArgentinePhone(phone) {
 export async function sendWhatsAppMessage({ content, number, mediaUrl, lineId }) {
     try {
         const normalizedNumber = normalizeArgentinePhone(number);
-        const { data, error } = await supabase.rpc('send_whatsapp', {
-            p_content: content,
-            p_number: normalizedNumber,
-            p_media_url: mediaUrl || null,
-            p_line_id: lineId || null,
+        const { data, error } = await supabase.functions.invoke('send-whatsapp', {
+            body: {
+                content,
+                number: normalizedNumber,
+                ...(mediaUrl && { mediaUrl }),
+                ...(lineId && { lineId }),
+            },
         });
 
         if (error) throw error;
 
-        if (data && !data.success) {
+        if (data && data.success === false) {
             throw new Error(data.error || 'Error desconocido al enviar WhatsApp');
         }
 
