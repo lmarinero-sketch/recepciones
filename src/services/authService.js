@@ -121,9 +121,10 @@ export async function login(usuario, password) {
             normalizedUser = normalizedUser.split('@')[0];
         }
 
-        const { data, error } = await supabase.rpc('verify_login', {
+        const { data, error } = await supabase.rpc('verify_login_v2', {
             p_usuario: normalizedUser,
             p_password: password,
+            p_device_token: getOrCreateDeviceToken(),
         });
 
         if (error) {
